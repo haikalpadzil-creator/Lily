@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <title>For Lily</title>
+    <style>
+        body { margin: 0; background: #fdf6f0; font-family: 'Georgia', serif; overflow: hidden; height: 100vh; cursor: crosshair; }
+        #canvas { position: absolute; top: 0; left: 0; }
+        #ui { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; pointer-events: none; }
+        h1 { font-size: 3rem; color: #5c4033; }
+        .element { position: absolute; font-size: 40px; pointer-events: none; animation: float 5s linear forwards; }
+        @keyframes float { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-100vh); opacity: 0; } }
+    </style>
+</head>
+<body onclick="spawn()">
+
+    <div id="ui">
+        <h1 id="title">Hey, Lily.</h1>
+        <p style="color: #a89f91;">Klik mana-mana untuk kejutan...</p>
+    </div>
+
+    <script>
+        let step = 0;
+        const items = ['🐎', '🐶', '💸', '✨', '🏎️']; // Elemen minat dia + minat anda
+        
+        function spawn(e) {
+            step++;
+            const title = document.getElementById('title');
+            
+            // Spawn element
+            const el = document.createElement('div');
+            el.className = 'element';
+            el.innerHTML = items[Math.floor(Math.random() * items.length)];
+            el.style.left = (e ? e.clientX : Math.random() * window.innerWidth) + 'px';
+            el.style.top = (e ? e.clientY : window.innerHeight) + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 5000);
+
+            // Dialog flow
+            if (step === 1) title.innerText = "Dah bangun ke?";
+            if (step === 2) title.innerText = "Dah, jangan fikir sangat.";
+            if (step === 3) title.innerText = "Nah, ni untuk kau.";
+            if (step === 4) {
+                title.innerText = "Duit banyak, hati senang.";
+                document.body.style.background = "#fff0f5";
+            }
+            if (step === 10) {
+                alert("Haikal kata: Fokus pada matlamat, jangan stres-stres!");
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
